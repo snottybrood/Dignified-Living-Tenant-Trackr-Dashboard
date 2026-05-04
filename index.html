@@ -684,6 +684,8 @@ body {
   .side-panel > * { flex: 1; min-width: 260px; }
 }
 </style>
+  
+<script src="dl-supabase.js"></script>
 </head>
 <body>
 
@@ -1019,25 +1021,23 @@ body {
 </div>
 
 <script>
-// ── DATA ──
-const countyData = [
-  { name: 'Robeson', habitability: 3.1, code: 7.8, env: 8.2, funding: 8.9, food: 7.6, retaliation: 5.2 },
-  { name: 'Cumberland', habitability: 3.8, code: 7.2, env: 6.1, funding: 7.8, food: 6.9, retaliation: 6.8 },
-  { name: 'Mecklenburg', habitability: 4.1, code: 6.9, env: 5.2, funding: 5.4, food: 5.1, retaliation: 7.8 },
-  { name: 'Pitt', habitability: 4.4, code: 6.4, env: 6.8, funding: 7.2, food: 7.1, retaliation: 5.9 },
-  { name: 'Forsyth', habitability: 4.2, code: 6.8, env: 5.9, funding: 6.5, food: 5.8, retaliation: 6.2 },
-  { name: 'Durham', habitability: 3.9, code: 5.9, env: 4.8, funding: 5.8, food: 4.9, retaliation: 7.1 },
-  { name: 'Guilford', habitability: 4.5, code: 6.1, env: 5.4, funding: 6.2, food: 5.5, retaliation: 6.4 },
-  { name: 'Wake', habitability: 4.8, code: 5.2, env: 4.4, funding: 4.8, food: 4.2, retaliation: 5.8 },
-  { name: 'Buncombe', habitability: 5.1, code: 5.8, env: 6.2, funding: 6.8, food: 5.9, retaliation: 5.1 },
-  { name: 'Gaston', habitability: 4.6, code: 6.5, env: 6.8, funding: 7.1, food: 6.2, retaliation: 5.4 },
-  { name: 'Onslow', habitability: 5.2, code: 5.9, env: 5.8, funding: 6.4, food: 5.7, retaliation: 5.6 },
-  { name: 'Johnston', habitability: 5.4, code: 5.4, env: 5.1, funding: 5.9, food: 5.8, retaliation: 5.2 },
-  { name: 'Alamance', habitability: 4.9, code: 6.2, env: 5.6, funding: 6.7, food: 6.1, retaliation: 6.0 },
-  { name: 'Cabarrus', habitability: 5.6, code: 5.1, env: 4.9, funding: 5.2, food: 4.8, retaliation: 4.9 },
-  { name: 'Union', habitability: 5.8, code: 4.8, env: 4.2, funding: 4.9, food: 4.4, retaliation: 4.5 },
-];
+// ── STATE ──
+let countyData = [];
 
+// ── ADAPTER (matches your schema → UI) ──
+function adaptCounty(raw) {
+  return {
+    name: raw.name,
+    habitability: Number(raw.habitability),
+    code: Number(raw.code_violations),
+    env: Number(raw.environmental),
+    funding: Number(raw.funding_failure),
+    food: Number(raw.food_security),
+    retaliation: Number(raw.retaliation),
+  };
+}
+
+// ── HELPERS ──
 function avg(row) {
   return ((row.habitability + row.code + row.env + row.funding + row.food + row.retaliation) / 6).toFixed(1);
 }
@@ -1056,13 +1056,20 @@ function scoreColor(v) {
   return '#f5e6fa';
 }
 
-// ── COUNTY TABLE ──
+// ── LOADING STATE ──
+function showLoading() {
+  document.getElementById('countyTableBody').innerHTML =
+    "<tr><td colspan='8'>Loading data...</td></tr>";
+}
+
+// ── TABLE ──
 function buildTable() {
   const sorted = [...countyData].sort((a,b) => parseFloat(avg(b)) - parseFloat(avg(a)));
   const tbody = document.getElementById('countyTableBody');
+
   tbody.innerHTML = sorted.map(c => {
     const o = avg(c);
-    return `<tr style="cursor:pointer" onclick="selectCounty('${c.name}')">
+    return `<tr onclick="selectCounty('${c.name}')" style="cursor:pointer">
       <td class="county-name-cell">${c.name}</td>
       ${[c.habitability,c.code,c.env,c.funding,c.food,c.retaliation].map(v=>`
         <td>
@@ -1071,51 +1078,38 @@ function buildTable() {
             <div class="mini-bar" style="width:${v*10}%;background:${scoreColor(v)}"></div>
           </div>
         </td>`).join('')}
-      <td><span class="score-pill ${scoreClass(parseFloat(o))}" style="font-size:0.88rem">${o}</span></td>
+      <td><span class="score-pill ${scoreClass(parseFloat(o))}">${o}</span></td>
     </tr>`;
   }).join('');
 }
 
-// ── COUNTY HEAT MAP ──
+// ── MAP ──
 function buildMap() {
   const grid = document.getElementById('countyGrid');
-  const allCounties = countyData;
-  // Fill 100 cells (10x10 grid simulating NC shape)
-  // Use real counties + filler for shape
-  const fillerCounties = ['Halifax', 'Northampton', 'Hertford', 'Gates', 'Pasquotank', 
-    'Perquimans', 'Chowan', 'Bertie', 'Washington', 'Tyrrell', 'Dare', 'Hyde', 
-    'Beaufort', 'Craven', 'Pamlico', 'Carteret', 'New Hanover', 'Brunswick',
-    'Columbus', 'Bladen', 'Sampson', 'Duplin', 'Lenoir', 'Wayne', 'Wilson', 
-    'Nash', 'Edgecombe', 'Martin', 'Pitt', 'Greene', 'Jones', 'Onslow',
-    'Harnett', 'Moore', 'Lee', 'Chatham', 'Orange', 'Person', 'Granville',
-    'Vance', 'Warren', 'Franklin', 'Johnston', 'Randolph', 'Montgomery',
-    'Stanly', 'Anson', 'Richmond', 'Scotland', 'Hoke', 'Lee', 'Yadkin',
-    'Davie', 'Davidson', 'Rowan', 'Iredell', 'Catawba', 'Lincoln', 'Cleveland',
-    'Rutherford', 'Polk', 'Henderson', 'Transylvania', 'Jackson', 'Macon',
-    'Cherokee', 'Clay', 'Graham', 'Swain', 'Haywood', 'Madison', 'Yancey',
-    'Mitchell', 'Avery', 'Watauga', 'Caldwell', 'Burke', 'McDowell', 'Wilkes',
-    'Alleghany', 'Ashe', 'Surry', 'Stokes', 'Rockingham', 'Caswell', 'Alamance'];
 
-  const allKnown = [...allCounties, ...fillerCounties.slice(0, 85).map(n => ({
-    name: n,
-    habitability: 3 + Math.random()*5,
-    code: 3 + Math.random()*5,
-    env: 3 + Math.random()*5,
-    funding: 3 + Math.random()*5,
-    food: 3 + Math.random()*5,
-    retaliation: 3 + Math.random()*5,
-  }))];
+  const fillerCount = Math.max(0, 100 - countyData.length);
+  const filler = Array.from({length: fillerCount}, (_, i) => ({
+    name: "No Data",
+    habitability: 4,
+    code: 4,
+    env: 4,
+    funding: 4,
+    food: 4,
+    retaliation: 4
+  }));
 
-  grid.innerHTML = allKnown.slice(0, 100).map(c => {
+  const all = [...countyData, ...filler];
+
+  grid.innerHTML = all.map(c => {
     const score = parseFloat(avg(c));
-    const color = scoreColor(score);
-    return `<div class="county-cell" style="background:${color}" title="${c.name}">
+    return `<div class="county-cell" style="background:${scoreColor(score)}">
       <div class="county-tooltip">${c.name}: ${score}</div>
     </div>`;
   }).join('');
 }
 
-function setTab(el, tab) {
+// ── UI ──
+function setTab(el) {
   document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
   el.classList.add('active');
 }
@@ -1133,28 +1127,49 @@ function selectCounty(name) {
 
 function updateDashboard() {
   const county = document.getElementById('filterCounty').value;
-  if (county) {
-    const c = countyData.find(x => x.name === county);
-    if (c) {
-      document.getElementById('s-habitability').innerHTML = c.habitability + '<span>/10</span>';
-      document.getElementById('s-code').innerHTML = c.code + '<span>/10</span>';
-      document.getElementById('s-env').innerHTML = c.env + '<span>/10</span>';
-      document.getElementById('s-funding').innerHTML = c.funding + '<span>/10</span>';
-      document.getElementById('s-food').innerHTML = c.food + '<span>/10</span>';
-      document.getElementById('s-retaliation').innerHTML = c.retaliation + '<span>/10</span>';
-    }
-  } else {
-    document.getElementById('s-habitability').innerHTML = '4.2<span>/10</span>';
-    document.getElementById('s-code').innerHTML = '6.8<span>/10</span>';
-    document.getElementById('s-env').innerHTML = '5.1<span>/10</span>';
-    document.getElementById('s-funding').innerHTML = '7.3<span>/10</span>';
-    document.getElementById('s-food').innerHTML = '5.9<span>/10</span>';
-    document.getElementById('s-retaliation').innerHTML = '6.4<span>/10</span>';
+  const c = countyData.find(x => x.name === county);
+
+  if (!c) return;
+
+  document.getElementById('s-habitability').innerHTML = c.habitability + '<span>/10</span>';
+  document.getElementById('s-code').innerHTML = c.code + '<span>/10</span>';
+  document.getElementById('s-env').innerHTML = c.env + '<span>/10</span>';
+  document.getElementById('s-funding').innerHTML = c.funding + '<span>/10</span>';
+  document.getElementById('s-food').innerHTML = c.food + '<span>/10</span>';
+  document.getElementById('s-retaliation').innerHTML = c.retaliation + '<span>/10</span>';
+}
+
+// ── SAFE BUILD ──
+function safeBuild() {
+  try {
+    buildTable();
+    buildMap();
+  } catch (e) {
+    console.error("Render error:", e);
   }
 }
 
-buildTable();
-buildMap();
+// ── INIT ──
+async function init() {
+  showLoading();
+
+  try {
+    const raw = await DL.counties(); // ← from dl-supabase.js
+    countyData = raw.map(adaptCounty);
+
+  } catch (err) {
+    console.error("Data load failed:", err);
+
+    // fallback so UI never dies
+    countyData = [
+      { name:'Mecklenburg', habitability:4.1, code:6.9, env:5.2, funding:5.4, food:5.1, retaliation:7.8 }
+    ];
+  }
+
+  safeBuild();
+}
+
+init();
 </script>
 </body>
 </html>
