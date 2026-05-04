@@ -205,3 +205,30 @@ function dlShowError(container, message) {
       ${message || 'Check your Supabase connection or try again shortly.'}
     </div>`;
 }
+
+const API_URL = "https://iiuohxzmxtozflqdkieo.supabase.co/rest/v1";
+
+const headers = {
+  apikey: "sb_publishable_NDNauUIxIfIVN7Ill5Ni2A_PfdFfMlt",
+  Authorization: "Bearer sb_publishable_NDNauUIxIfIVN7Ill5Ni2A_PfdFfMlt",
+  "Content-Type": "application/json"
+};
+
+window.DL = {
+  async counties() {
+    const res = await fetch(`${API_URL}/counties`, { headers });
+    if (!res.ok) throw new Error("Failed to fetch counties");
+    return res.json();
+  },
+
+  async submitReport(data) {
+    const res = await fetch(`${API_URL}/reports`, {
+      method: "POST",
+      headers,
+      body: JSON.stringify(data)
+    });
+
+    if (!res.ok) throw new Error("Failed to submit report");
+    return res.json();
+  }
+};
