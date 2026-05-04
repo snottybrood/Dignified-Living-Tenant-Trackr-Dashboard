@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dignified Living! Dashboard — NC</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&family=Caveat:wght@700&display=swap');
+
+:root {
+  --lavender: #c9a8e0;
+  --lavender-light: #e8d5f5;
+  --lavender-deep: #9b6ec0;
+  --peach: #fde8d0;
+  --peach-mid: #f9c89a;
+  --orange: #e85d1a;
+  --orange-light: #f47a3a;
+  --coral: #f0614a;
+  --cream: #fdf6ee;
+  --dark: #1a0a2e;
+  --mid: #3d2060;
+  --text: #2d1a4a;
+  --text-light: #7a5a9a;
+  --white: #fff;
+
+  --shadow: 0 4px 24px rgba(155,110,192,0.18);
+  --shadow-lg: 0 12px 48px rgba(155,110,192,0.25);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--cream);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+}
+
+/* ── HEADER ── */
+.site-header {
+  background: var(--lavender);
+  padding: 1.5rem 2rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  border-bottom: 3px solid var(--orange);
+  position: relative;
+  overflow: hidden;
+}
+
+.site-header::before {
+  content: '';
+  position: absolute;
+  right: -60px; top: -60px;
+  width: 220px; height: 220px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.15);
+  pointer-events: none;
+}
+
+.logo-block .script {
+  font-family: 'Caveat', cursive;
+  font-size: 1.05rem;
+  color: var(--mid);
+  display: block;
+  margin-bottom: -4px;
+}
+
+.logo-block .wordmark {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.9rem;
+  font-weight: 900;
+  color: var(--orange);
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+.logo-block .sub {
+  font-size: 0.7rem;
+  color: var(--mid);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+.header-tagline {
+  font-family: 'Caveat', cursive;
+  font-size: 1.4rem;
+  color: var(--mid);
+  margin-left: auto;
+}
+
+/* ── NAV TABS ── */
+.nav-tabs {
+  background: var(--dark);
+  display: flex;
+  gap: 0;
+  overflow-x: auto;
+  border-bottom: 2px solid var(--orange);
+}
+
+.nav-tab {
+  padding: 0.75rem 1.5rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.55);
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  white-space: nowrap;
+  transition: all 0.2s;
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+}
+
+.nav-tab:hover { color: var(--peach-mid); }
+.nav-tab.active { color: var(--orange-light); border-bottom-color: var(--orange-light); }
+
+/* ── MAIN LAYOUT ── */
+.dashboard-wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+/* ── FILTER BAR ── */
+.filter-bar {
+  background: var(--white);
+  border: 2px solid var(--lavender);
+  border-radius: 16px;
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: flex-end;
+  margin-bottom: 2rem;
+  box-shadow: var(--shadow);
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  flex: 1;
+  min-width: 140px;
+}
+
+.filter-group label {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-light);
+}
+
+.filter-group select {
+  background: var(--lavender-light);
+  border: 1.5px solid var(--lavender);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.85rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.filter-group select:focus { border-color: var(--lavender-deep); }
+
+.filter-btn {
+  background: var(--orange);
+  color: white;
+  border: none;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 600;
+  font-size: 0.85rem;
+  padding: 0.55rem 1.5rem;
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s;
+  align-self: flex-end;
+}
+.filter-btn:hover { background: var(--coral); }
+
+/* ── INDEX CARDS ── */
+.index-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.index-card {
+  background: var(--white);
+  border-radius: 16px;
+  padding: 1.25rem;
+  box-shadow: var(--shadow);
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: all 0.25s;
+  position: relative;
+  overflow: hidden;
+}
+
+.index-card:hover, .index-card.active {
+  border-color: var(--orange);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.index-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 4px;
+  border-radius: 0 0 14px 14px;
+}
+
+.index-card.habitability::after { background: #9b6ec0; }
+.index-card.code::after { background: var(--orange); }
+.index-card.environmental::after { background: #2ecc71; }
+.index-card.funding::after { background: #e74c3c; }
+.index-card.food::after { background: #f39c12; }
+.index-card.retaliation::after { background: #e91e8c; }
+
+.index-icon {
+  font-size: 1.6rem;
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+.index-name {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-light);
+  margin-bottom: 0.4rem;
+}
+
+.index-score {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.4rem;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--text);
+}
+
+.index-score span {
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--text-light);
+}
+
+.index-trend {
+  font-size: 0.75rem;
+  margin-top: 0.4rem;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.trend-up { color: #e74c3c; }
+.trend-down { color: #2ecc71; }
+.trend-flat { color: var(--text-light); }
+
+/* ── MAIN CONTENT GRID ── */
+.content-grid {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+/* ── MAP PLACEHOLDER ── */
+.map-card {
+  background: var(--white);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.card-header {
+  padding: 1.25rem 1.5rem 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1.5px solid var(--lavender-light);
+}
+
+.card-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.card-subtitle {
+  font-size: 0.72rem;
+  color: var(--text-light);
+  margin-top: 2px;
+}
+
+.badge {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.6rem;
+  border-radius: 20px;
+  background: var(--lavender-light);
+  color: var(--lavender-deep);
+}
+
+.map-body {
+  padding: 1.25rem 1.5rem;
+}
+
+/* NC SVG Map */
+.nc-map-container {
+  background: var(--lavender-light);
+  border-radius: 12px;
+  padding: 1.5rem;
+  position: relative;
+  min-height: 280px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.county-grid {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 3px;
+  width: 100%;
+  max-width: 520px;
+}
+
+.county-cell {
+  aspect-ratio: 1;
+  border-radius: 3px;
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.15s, filter 0.15s;
+}
+.county-cell:hover {
+  transform: scale(1.25);
+  filter: brightness(1.1);
+  z-index: 10;
+}
+
+.county-tooltip {
+  display: none;
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--dark);
+  color: white;
+  font-size: 0.65rem;
+  padding: 0.3rem 0.6rem;
+  border-radius: 6px;
+  white-space: nowrap;
+  z-index: 100;
+  pointer-events: none;
+}
+
+.county-cell:hover .county-tooltip { display: block; }
+
+.map-legend {
+  display: flex;
+  gap: 1.25rem;
+  margin-top: 1rem;
+  flex-wrap: wrap;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.7rem;
+  color: var(--text-light);
+}
+
+.legend-dot {
+  width: 12px; height: 12px;
+  border-radius: 3px;
+}
+
+/* ── SIDE PANEL ── */
+.side-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.alert-card {
+  background: var(--white);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.alert-item {
+  padding: 0.9rem 1.25rem;
+  border-bottom: 1px solid var(--lavender-light);
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+}
+
+.alert-item:last-child { border-bottom: none; }
+
+.alert-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  margin-top: 5px;
+  flex-shrink: 0;
+}
+
+.alert-text {
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--text);
+}
+
+.alert-text strong {
+  display: block;
+  font-weight: 600;
+  font-size: 0.78rem;
+  margin-bottom: 2px;
+}
+
+.alert-meta {
+  font-size: 0.68rem;
+  color: var(--text-light);
+  margin-top: 3px;
+}
+
+/* ── DATA TABLE ── */
+.table-card {
+  background: var(--white);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  margin-bottom: 2rem;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.data-table th {
+  background: var(--lavender-light);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-light);
+  padding: 0.75rem 1.25rem;
+  text-align: left;
+}
+
+.data-table td {
+  padding: 0.85rem 1.25rem;
+  font-size: 0.82rem;
+  border-bottom: 1px solid var(--lavender-light);
+  vertical-align: middle;
+}
+
+.data-table tr:last-child td { border-bottom: none; }
+
+.data-table tr:hover td { background: var(--cream); }
+
+.score-pill {
+  display: inline-block;
+  font-weight: 600;
+  font-size: 0.78rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 20px;
+  font-family: 'Playfair Display', serif;
+}
+
+.score-critical { background: rgba(232,93,26,0.12); color: var(--orange); }
+.score-high { background: rgba(231,76,60,0.12); color: #e74c3c; }
+.score-medium { background: rgba(243,156,18,0.12); color: #d68910; }
+.score-low { background: rgba(46,204,113,0.12); color: #27ae60; }
+
+.county-name-cell {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.mini-bar-wrap {
+  width: 80px;
+  height: 6px;
+  background: var(--lavender-light);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.mini-bar {
+  height: 100%;
+  border-radius: 3px;
+}
+
+/* ── RETALIATION SECTION ── */
+.retaliation-card {
+  background: linear-gradient(135deg, var(--dark), var(--mid));
+  color: white;
+  border-radius: 16px;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.retaliation-card::before {
+  content: '⚠';
+  position: absolute;
+  right: 1.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 5rem;
+  opacity: 0.08;
+}
+
+.retaliation-title {
+  font-family: 'Caveat', cursive;
+  font-size: 1.3rem;
+  color: var(--peach-mid);
+  margin-bottom: 0.25rem;
+}
+
+.retaliation-heading {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  font-weight: 900;
+  margin-bottom: 1rem;
+  color: white;
+}
+
+.retaliation-meter-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.6rem;
+}
+
+.retaliation-label {
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.75);
+  width: 140px;
+  flex-shrink: 0;
+}
+
+.retaliation-bar-wrap {
+  flex: 1;
+  height: 8px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.retaliation-bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--orange-light), var(--coral));
+  transition: width 1s ease;
+}
+
+.retaliation-pct {
+  font-family: 'Playfair Display', serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--peach-mid);
+  width: 38px;
+  text-align: right;
+}
+
+/* ── SUBMIT BANNER ── */
+.submit-banner {
+  background: var(--orange);
+  border-radius: 16px;
+  padding: 1.5rem 2rem;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+}
+
+.submit-text .headline {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  font-weight: 900;
+  color: white;
+  line-height: 1.2;
+}
+
+.submit-text .sub {
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.8);
+  margin-top: 4px;
+}
+
+.submit-btns {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-left: auto;
+}
+
+.btn-primary {
+  background: white;
+  color: var(--orange);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  border: none;
+  padding: 0.65rem 1.5rem;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+.btn-primary:hover { opacity: 0.9; }
+
+.btn-secondary {
+  background: transparent;
+  color: white;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 600;
+  font-size: 0.85rem;
+  border: 2px solid rgba(255,255,255,0.6);
+  padding: 0.65rem 1.5rem;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+.btn-secondary:hover { border-color: white; }
+
+/* ── FOOTER NAV ── */
+.dash-footer {
+  border-top: 2px solid var(--lavender);
+  padding: 1.5rem 0 0;
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+  font-size: 0.75rem;
+  color: var(--text-light);
+}
+
+.footer-link {
+  color: var(--lavender-deep);
+  text-decoration: none;
+  font-weight: 500;
+}
+.footer-link:hover { color: var(--orange); }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.index-card { animation: fadeUp 0.4s ease both; }
+.index-card:nth-child(1) { animation-delay: 0.05s; }
+.index-card:nth-child(2) { animation-delay: 0.1s; }
+.index-card:nth-child(3) { animation-delay: 0.15s; }
+.index-card:nth-child(4) { animation-delay: 0.2s; }
+.index-card:nth-child(5) { animation-delay: 0.25s; }
+.index-card:nth-child(6) { animation-delay: 0.3s; }
+
+@media (max-width: 860px) {
+  .content-grid { grid-template-columns: 1fr; }
+  .side-panel { flex-direction: row; flex-wrap: wrap; }
+  .side-panel > * { flex: 1; min-width: 260px; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="logo-block">
+    <span class="script">Dignified Living!</span>
+    <div class="wordmark">DL Dashboard</div>
+    <div class="sub">Tracking Living Conditions in NC</div>
+  </div>
+  <div class="header-tagline">Dignified Living is Possible! ✦</div>
+</header>
+
+<!-- NAV TABS -->
+<nav class="nav-tabs">
+  <button class="nav-tab active" onclick="setTab(this,'overview')">Overview</button>
+  <button class="nav-tab" onclick="setTab(this,'habitability')">Habitability</button>
+  <button class="nav-tab" onclick="setTab(this,'code')">Code Violations</button>
+  <button class="nav-tab" onclick="setTab(this,'environmental')">Environmental</button>
+  <button class="nav-tab" onclick="setTab(this,'funding')">Funding Failures</button>
+  <button class="nav-tab" onclick="setTab(this,'food')">Food Security</button>
+  <button class="nav-tab" onclick="setTab(this,'retaliation')">Retaliation Index</button>
+  <button class="nav-tab" onclick="setTab(this,'landlord')">Landlord Watch</button>
+</nav>
+
+<div class="dashboard-wrap">
+
+  <!-- FILTER BAR -->
+  <div class="filter-bar">
+    <div class="filter-group">
+      <label>County</label>
+      <select id="filterCounty" onchange="updateDashboard()">
+        <option value="">All Counties</option>
+        <option>Mecklenburg</option>
+        <option>Wake</option>
+        <option>Guilford</option>
+        <option>Forsyth</option>
+        <option>Durham</option>
+        <option>Cumberland</option>
+        <option>Buncombe</option>
+        <option>Union</option>
+        <option>Cabarrus</option>
+        <option>Gaston</option>
+        <option>Robeson</option>
+        <option>Onslow</option>
+        <option>Johnston</option>
+        <option>Pitt</option>
+        <option>Alamance</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <label>City / Area</label>
+      <select id="filterCity" onchange="updateDashboard()">
+        <option value="">All Cities</option>
+        <option>Charlotte</option>
+        <option>Raleigh</option>
+        <option>Greensboro</option>
+        <option>Winston-Salem</option>
+        <option>Durham</option>
+        <option>Fayetteville</option>
+        <option>Asheville</option>
+        <option>High Point</option>
+        <option>Wilmington</option>
+        <option>Concord</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <label>Index Focus</label>
+      <select id="filterIndex">
+        <option value="">All Indexes</option>
+        <option>Habitability</option>
+        <option>Code Violations</option>
+        <option>Environmental</option>
+        <option>Funding Failures</option>
+        <option>Food Security</option>
+        <option>Retaliation</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <label>Time Period</label>
+      <select id="filterTime">
+        <option>Last 12 Months</option>
+        <option>Last 6 Months</option>
+        <option>Last 30 Days</option>
+        <option>All Time</option>
+      </select>
+    </div>
+    <button class="filter-btn" onclick="updateDashboard()">Update View</button>
+  </div>
+
+  <!-- INDEX SCORE CARDS -->
+  <div class="index-grid" id="indexGrid">
+    <div class="index-card habitability active" onclick="highlightIndex(this)">
+      <span class="index-icon">🏠</span>
+      <div class="index-name">Habitability</div>
+      <div class="index-score" id="s-habitability">4.2<span>/10</span></div>
+      <div class="index-trend trend-up">▲ worsening in 12 counties</div>
+    </div>
+    <div class="index-card code" onclick="highlightIndex(this)">
+      <span class="index-icon">📋</span>
+      <div class="index-name">Code Violations</div>
+      <div class="index-score" id="s-code">6.8<span>/10</span></div>
+      <div class="index-trend trend-up">▲ +23% reported this year</div>
+    </div>
+    <div class="index-card environmental" onclick="highlightIndex(this)">
+      <span class="index-icon">🌿</span>
+      <div class="index-name">Environmental</div>
+      <div class="index-score" id="s-env">5.1<span>/10</span></div>
+      <div class="index-trend trend-flat">→ stable, data gaps remain</div>
+    </div>
+    <div class="index-card funding" onclick="highlightIndex(this)">
+      <span class="index-icon">💸</span>
+      <div class="index-name">Funding Failure</div>
+      <div class="index-score" id="s-funding">7.3<span>/10</span></div>
+      <div class="index-trend trend-up">▲ critical — 34 programs cut</div>
+    </div>
+    <div class="index-card food" onclick="highlightIndex(this)">
+      <span class="index-icon">🌽</span>
+      <div class="index-name">Food Security</div>
+      <div class="index-score" id="s-food">5.9<span>/10</span></div>
+      <div class="index-trend trend-up">▲ rural counties worsening</div>
+    </div>
+    <div class="index-card retaliation" onclick="highlightIndex(this)">
+      <span class="index-icon">⚠️</span>
+      <div class="index-name">Retaliation Index</div>
+      <div class="index-score" id="s-retaliation">6.4<span>/10</span></div>
+      <div class="index-trend trend-up">▲ high in 8 counties</div>
+    </div>
+  </div>
+
+  <!-- MAP + ALERTS -->
+  <div class="content-grid">
+    <div class="map-card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">NC County Heat Map</div>
+          <div class="card-subtitle">Color = combined failure score · hover for county data</div>
+        </div>
+        <span class="badge">Live Data</span>
+      </div>
+      <div class="map-body">
+        <div class="nc-map-container">
+          <div>
+            <div class="county-grid" id="countyGrid"></div>
+            <div class="map-legend">
+              <div class="legend-item"><div class="legend-dot" style="background:#f5e6fa"></div>Low concern</div>
+              <div class="legend-item"><div class="legend-dot" style="background:#f9c89a"></div>Moderate</div>
+              <div class="legend-item"><div class="legend-dot" style="background:#f47a3a"></div>High</div>
+              <div class="legend-item"><div class="legend-dot" style="background:#c0392b"></div>Critical</div>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:1rem;font-size:0.75rem;color:var(--text-light);line-height:1.5">
+          <strong>Note:</strong> This map aggregates community-reported data + public records. 
+          Each cell = one NC county. White = insufficient data. 
+          <a href="#" style="color:var(--lavender-deep)">Submit your housing experience →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-panel">
+      <!-- ACTIVE ALERTS -->
+      <div class="alert-card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Active Alerts</div>
+            <div class="card-subtitle">High severity conditions</div>
+          </div>
+          <span class="badge" style="background:rgba(232,93,26,0.12);color:var(--orange)">8 Active</span>
+        </div>
+        <div id="alertList">
+          <div class="alert-item">
+            <div class="alert-dot" style="background:#e74c3c"></div>
+            <div class="alert-text">
+              <strong>Robeson County — Water Quality</strong>
+              3 communities flagged for lead contamination risk in public housing units.
+              <div class="alert-meta">Environmental · Reported 3 days ago</div>
+            </div>
+          </div>
+          <div class="alert-item">
+            <div class="alert-dot" style="background:#e85d1a"></div>
+            <div class="alert-text">
+              <strong>Cumberland — Mass Code Violations</strong>
+              Fayetteville complex (180 units) has 47 unresolved violations. City inspection overdue 8 months.
+              <div class="alert-meta">Code Violations · Reported 1 week ago</div>
+            </div>
+          </div>
+          <div class="alert-item">
+            <div class="alert-dot" style="background:#e91e8c"></div>
+            <div class="alert-text">
+              <strong>Mecklenburg — Retaliation Spike</strong>
+              5 eviction filings within 30 days of tenant complaints at same property.
+              <div class="alert-meta">Retaliation Index · Reported 5 days ago</div>
+            </div>
+          </div>
+          <div class="alert-item">
+            <div class="alert-dot" style="background:#f39c12"></div>
+            <div class="alert-text">
+              <strong>Pitt County — SNAP Gap</strong>
+              Food pantry closures leave ~2,400 households without coverage.
+              <div class="alert-meta">Food Security · Reported 2 weeks ago</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- QUICK STATS -->
+      <div class="alert-card" style="padding:1.25rem">
+        <div class="card-title" style="font-size:1rem;margin-bottom:1rem">This Month, NC-Wide</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem">
+          <div style="text-align:center;padding:0.75rem;background:var(--lavender-light);border-radius:10px">
+            <div style="font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:900;color:var(--orange)">347</div>
+            <div style="font-size:0.65rem;color:var(--text-light);text-transform:uppercase;letter-spacing:0.1em">Check-ins submitted</div>
+          </div>
+          <div style="text-align:center;padding:0.75rem;background:var(--lavender-light);border-radius:10px">
+            <div style="font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:900;color:var(--coral)">89</div>
+            <div style="font-size:0.65rem;color:var(--text-light);text-transform:uppercase;letter-spacing:0.1em">Violations documented</div>
+          </div>
+          <div style="text-align:center;padding:0.75rem;background:var(--lavender-light);border-radius:10px">
+            <div style="font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:900;color:var(--lavender-deep)">23</div>
+            <div style="font-size:0.65rem;color:var(--text-light);text-transform:uppercase;letter-spacing:0.1em">Landlords flagged</div>
+          </div>
+          <div style="text-align:center;padding:0.75rem;background:var(--lavender-light);border-radius:10px">
+            <div style="font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:900;color:#27ae60">14</div>
+            <div style="font-size:0.65rem;color:var(--text-light);text-transform:uppercase;letter-spacing:0.1em">Resolutions logged</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COUNTY DATA TABLE -->
+  <div class="table-card">
+    <div class="card-header">
+      <div>
+        <div class="card-title">County Breakdown</div>
+        <div class="card-subtitle">Click any county to drill in · sorted by overall failure score</div>
+      </div>
+    </div>
+    <div style="overflow-x:auto">
+      <table class="data-table" id="countyTable">
+        <thead>
+          <tr>
+            <th>County</th>
+            <th>Habitability</th>
+            <th>Code Violations</th>
+            <th>Environmental</th>
+            <th>Funding</th>
+            <th>Food Security</th>
+            <th>Retaliation</th>
+            <th>Overall</th>
+          </tr>
+        </thead>
+        <tbody id="countyTableBody">
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- RETALIATION SECTION -->
+  <div class="retaliation-card">
+    <div class="retaliation-title">Know Your Risk</div>
+    <div class="retaliation-heading">Retaliation Index by Action Type</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start">
+      <div>
+        <div class="retaliation-meter-row">
+          <div class="retaliation-label">Filing code complaint</div>
+          <div class="retaliation-bar-wrap"><div class="retaliation-bar-fill" style="width:78%"></div></div>
+          <div class="retaliation-pct">78%</div>
+        </div>
+        <div class="retaliation-meter-row">
+          <div class="retaliation-label">Withholding rent (legal)</div>
+          <div class="retaliation-bar-wrap"><div class="retaliation-bar-fill" style="width:85%"></div></div>
+          <div class="retaliation-pct">85%</div>
+        </div>
+        <div class="retaliation-meter-row">
+          <div class="retaliation-label">Contacting media</div>
+          <div class="retaliation-bar-wrap"><div class="retaliation-bar-fill" style="width:62%"></div></div>
+          <div class="retaliation-pct">62%</div>
+        </div>
+        <div class="retaliation-meter-row">
+          <div class="retaliation-label">Joining tenant union</div>
+          <div class="retaliation-bar-wrap"><div class="retaliation-bar-fill" style="width:91%"></div></div>
+          <div class="retaliation-pct">91%</div>
+        </div>
+        <div class="retaliation-meter-row">
+          <div class="retaliation-label">Requesting repairs (written)</div>
+          <div class="retaliation-bar-wrap"><div class="retaliation-bar-fill" style="width:54%"></div></div>
+          <div class="retaliation-pct">54%</div>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:0.78rem;color:rgba(255,255,255,0.7);line-height:1.6;margin-bottom:1rem">
+          Percentages reflect share of check-in respondents who reported experiencing retaliation after taking each action. NC has weak anti-retaliation law — <strong style="color:var(--peach-mid)">documentation is your best protection.</strong>
+        </div>
+        <div style="background:rgba(255,255,255,0.08);border-radius:10px;padding:1rem">
+          <div style="font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-bottom:0.5rem">Most common retaliation forms</div>
+          <div style="font-size:0.8rem;color:rgba(255,255,255,0.85);line-height:2">
+            ① Eviction filing within 30 days<br>
+            ② Sudden rent increase<br>
+            ③ Harassment / entry without notice<br>
+            ④ Utility shutoff / removal of services<br>
+            ⑤ Lease non-renewal
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUBMIT CTA -->
+  <div class="submit-banner">
+    <div class="submit-text">
+      <div class="headline">Share your housing reality.<br>Build the record.</div>
+      <div class="sub">Every check-in makes the data stronger and the landlords more accountable.</div>
+    </div>
+    <div class="submit-btns">
+      <button class="btn-primary">Check-in Now</button>
+      <button class="btn-secondary">Report a Violation</button>
+      <button class="btn-secondary">Talk to an Expert</button>
+    </div>
+  </div>
+
+  <!-- FOOTER NAV -->
+  <div class="dash-footer">
+    <span>Dignified Living NC · dignifiedlivingnc@proton.me</span>
+    <a href="#" class="footer-link">NC Tenant User Manual</a>
+    <a href="#" class="footer-link">Landlord Accountability</a>
+    <a href="#" class="footer-link">Economic Leakage Audit</a>
+    <a href="#" class="footer-link">Resources & Money</a>
+    <a href="#" class="footer-link">Data Sources</a>
+  </div>
+
+</div>
+
+<script>
+// ── DATA ──
+const countyData = [
+  { name: 'Robeson', habitability: 3.1, code: 7.8, env: 8.2, funding: 8.9, food: 7.6, retaliation: 5.2 },
+  { name: 'Cumberland', habitability: 3.8, code: 7.2, env: 6.1, funding: 7.8, food: 6.9, retaliation: 6.8 },
+  { name: 'Mecklenburg', habitability: 4.1, code: 6.9, env: 5.2, funding: 5.4, food: 5.1, retaliation: 7.8 },
+  { name: 'Pitt', habitability: 4.4, code: 6.4, env: 6.8, funding: 7.2, food: 7.1, retaliation: 5.9 },
+  { name: 'Forsyth', habitability: 4.2, code: 6.8, env: 5.9, funding: 6.5, food: 5.8, retaliation: 6.2 },
+  { name: 'Durham', habitability: 3.9, code: 5.9, env: 4.8, funding: 5.8, food: 4.9, retaliation: 7.1 },
+  { name: 'Guilford', habitability: 4.5, code: 6.1, env: 5.4, funding: 6.2, food: 5.5, retaliation: 6.4 },
+  { name: 'Wake', habitability: 4.8, code: 5.2, env: 4.4, funding: 4.8, food: 4.2, retaliation: 5.8 },
+  { name: 'Buncombe', habitability: 5.1, code: 5.8, env: 6.2, funding: 6.8, food: 5.9, retaliation: 5.1 },
+  { name: 'Gaston', habitability: 4.6, code: 6.5, env: 6.8, funding: 7.1, food: 6.2, retaliation: 5.4 },
+  { name: 'Onslow', habitability: 5.2, code: 5.9, env: 5.8, funding: 6.4, food: 5.7, retaliation: 5.6 },
+  { name: 'Johnston', habitability: 5.4, code: 5.4, env: 5.1, funding: 5.9, food: 5.8, retaliation: 5.2 },
+  { name: 'Alamance', habitability: 4.9, code: 6.2, env: 5.6, funding: 6.7, food: 6.1, retaliation: 6.0 },
+  { name: 'Cabarrus', habitability: 5.6, code: 5.1, env: 4.9, funding: 5.2, food: 4.8, retaliation: 4.9 },
+  { name: 'Union', habitability: 5.8, code: 4.8, env: 4.2, funding: 4.9, food: 4.4, retaliation: 4.5 },
+];
+
+function avg(row) {
+  return ((row.habitability + row.code + row.env + row.funding + row.food + row.retaliation) / 6).toFixed(1);
+}
+
+function scoreClass(v) {
+  if (v >= 7) return 'score-critical';
+  if (v >= 5.5) return 'score-high';
+  if (v >= 4) return 'score-medium';
+  return 'score-low';
+}
+
+function scoreColor(v) {
+  if (v >= 7.5) return '#c0392b';
+  if (v >= 6) return '#f47a3a';
+  if (v >= 4.5) return '#f9c89a';
+  return '#f5e6fa';
+}
+
+// ── COUNTY TABLE ──
+function buildTable() {
+  const sorted = [...countyData].sort((a,b) => parseFloat(avg(b)) - parseFloat(avg(a)));
+  const tbody = document.getElementById('countyTableBody');
+  tbody.innerHTML = sorted.map(c => {
+    const o = avg(c);
+    return `<tr style="cursor:pointer" onclick="selectCounty('${c.name}')">
+      <td class="county-name-cell">${c.name}</td>
+      ${[c.habitability,c.code,c.env,c.funding,c.food,c.retaliation].map(v=>`
+        <td>
+          <span class="score-pill ${scoreClass(v)}">${v}</span>
+          <div class="mini-bar-wrap" style="margin-top:4px">
+            <div class="mini-bar" style="width:${v*10}%;background:${scoreColor(v)}"></div>
+          </div>
+        </td>`).join('')}
+      <td><span class="score-pill ${scoreClass(parseFloat(o))}" style="font-size:0.88rem">${o}</span></td>
+    </tr>`;
+  }).join('');
+}
+
+// ── COUNTY HEAT MAP ──
+function buildMap() {
+  const grid = document.getElementById('countyGrid');
+  const allCounties = countyData;
+  // Fill 100 cells (10x10 grid simulating NC shape)
+  // Use real counties + filler for shape
+  const fillerCounties = ['Halifax', 'Northampton', 'Hertford', 'Gates', 'Pasquotank', 
+    'Perquimans', 'Chowan', 'Bertie', 'Washington', 'Tyrrell', 'Dare', 'Hyde', 
+    'Beaufort', 'Craven', 'Pamlico', 'Carteret', 'New Hanover', 'Brunswick',
+    'Columbus', 'Bladen', 'Sampson', 'Duplin', 'Lenoir', 'Wayne', 'Wilson', 
+    'Nash', 'Edgecombe', 'Martin', 'Pitt', 'Greene', 'Jones', 'Onslow',
+    'Harnett', 'Moore', 'Lee', 'Chatham', 'Orange', 'Person', 'Granville',
+    'Vance', 'Warren', 'Franklin', 'Johnston', 'Randolph', 'Montgomery',
+    'Stanly', 'Anson', 'Richmond', 'Scotland', 'Hoke', 'Lee', 'Yadkin',
+    'Davie', 'Davidson', 'Rowan', 'Iredell', 'Catawba', 'Lincoln', 'Cleveland',
+    'Rutherford', 'Polk', 'Henderson', 'Transylvania', 'Jackson', 'Macon',
+    'Cherokee', 'Clay', 'Graham', 'Swain', 'Haywood', 'Madison', 'Yancey',
+    'Mitchell', 'Avery', 'Watauga', 'Caldwell', 'Burke', 'McDowell', 'Wilkes',
+    'Alleghany', 'Ashe', 'Surry', 'Stokes', 'Rockingham', 'Caswell', 'Alamance'];
+
+  const allKnown = [...allCounties, ...fillerCounties.slice(0, 85).map(n => ({
+    name: n,
+    habitability: 3 + Math.random()*5,
+    code: 3 + Math.random()*5,
+    env: 3 + Math.random()*5,
+    funding: 3 + Math.random()*5,
+    food: 3 + Math.random()*5,
+    retaliation: 3 + Math.random()*5,
+  }))];
+
+  grid.innerHTML = allKnown.slice(0, 100).map(c => {
+    const score = parseFloat(avg(c));
+    const color = scoreColor(score);
+    return `<div class="county-cell" style="background:${color}" title="${c.name}">
+      <div class="county-tooltip">${c.name}: ${score}</div>
+    </div>`;
+  }).join('');
+}
+
+function setTab(el, tab) {
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function highlightIndex(el) {
+  document.querySelectorAll('.index-card').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function selectCounty(name) {
+  document.getElementById('filterCounty').value = name;
+  updateDashboard();
+  window.scrollTo({top: 0, behavior:'smooth'});
+}
+
+function updateDashboard() {
+  const county = document.getElementById('filterCounty').value;
+  if (county) {
+    const c = countyData.find(x => x.name === county);
+    if (c) {
+      document.getElementById('s-habitability').innerHTML = c.habitability + '<span>/10</span>';
+      document.getElementById('s-code').innerHTML = c.code + '<span>/10</span>';
+      document.getElementById('s-env').innerHTML = c.env + '<span>/10</span>';
+      document.getElementById('s-funding').innerHTML = c.funding + '<span>/10</span>';
+      document.getElementById('s-food').innerHTML = c.food + '<span>/10</span>';
+      document.getElementById('s-retaliation').innerHTML = c.retaliation + '<span>/10</span>';
+    }
+  } else {
+    document.getElementById('s-habitability').innerHTML = '4.2<span>/10</span>';
+    document.getElementById('s-code').innerHTML = '6.8<span>/10</span>';
+    document.getElementById('s-env').innerHTML = '5.1<span>/10</span>';
+    document.getElementById('s-funding').innerHTML = '7.3<span>/10</span>';
+    document.getElementById('s-food').innerHTML = '5.9<span>/10</span>';
+    document.getElementById('s-retaliation').innerHTML = '6.4<span>/10</span>';
+  }
+}
+
+buildTable();
+buildMap();
+</script>
+</body>
+</html>
