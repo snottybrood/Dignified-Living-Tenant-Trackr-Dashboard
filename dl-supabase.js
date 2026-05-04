@@ -16,8 +16,8 @@
  *   4. Replace the two values below
  */
 
-const SUPABASE_URL = 'https://YOUR_PROJECT_ID.supabase.co';
-const SUPABASE_KEY = 'YOUR_PUBLIC_ANON_KEY';  // safe to expose — it's public
+const SUPABASE_URL = 'https://iiuohxzmxtozflqdkieo.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_NDNauUIxIfIVN7Ill5Ni2A_PfdFfMlt';
 
 // ── BASE FETCH ────────────────────────────────────────────
 
